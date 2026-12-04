@@ -1,0 +1,14 @@
+true_positives:
+  - description: Disable real-time monitoring
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -c Set-MpPreference -DisableRealtimeMonitoring $true'
+false_positives:
+  - description: Re-enabling Defender
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -c Set-MpPreference -DisableRealtimeMonitoring $false'
+  - description: Reading Defender status
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -c Get-MpComputerStatus'

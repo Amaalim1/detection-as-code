@@ -1,0 +1,28 @@
+title: Windows Defender Real-Time Protection Disabled Via PowerShell
+id: 4e8a1c95-7d2b-4f6a-9b3c-5d1e7f8a6b05
+status: test
+description: Detects PowerShell turning off Defender real-time monitoring with Set-MpPreference, a common defense evasion step.
+author: Abdiaziz Maalim
+date: 2026-12-04
+references:
+  - https://attack.mitre.org/techniques/T1562/001/
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'Set-MpPreference'
+      - 'DisableRealtimeMonitoring'
+      - '$true'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Short, approved troubleshooting by administrators
+level: high

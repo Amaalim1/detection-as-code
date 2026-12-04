@@ -1,0 +1,14 @@
+true_positives:
+  - description: User-defined persistence task
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks.exe /create /tn Updater /tr C:\Temp\a.exe /sc onlogon'
+false_positives:
+  - description: Microsoft built-in task path is filtered out
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks.exe /create /tn \Microsoft\Windows\Defrag\X /tr c:\a.exe'
+  - description: Querying tasks is not creation
+    event:
+      Image: 'C:\Windows\System32\schtasks.exe'
+      CommandLine: 'schtasks.exe /query /fo list'

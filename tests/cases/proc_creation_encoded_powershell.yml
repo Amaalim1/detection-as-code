@@ -1,0 +1,18 @@
+true_positives:
+  - description: Classic -enc usage
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -NoP -enc SQBFAFgAIAAoAE4AZQB3AA=='
+  - description: pwsh with long flag
+    event:
+      Image: 'C:\Program Files\PowerShell\7\pwsh.exe'
+      CommandLine: 'pwsh.exe -EncodedCommand SQBFAFgA'
+false_positives:
+  - description: Normal PowerShell script
+    event:
+      Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+      CommandLine: 'powershell.exe -File C:\scripts\backup.ps1'
+  - description: Encoded flag but not PowerShell
+    event:
+      Image: 'C:\Windows\System32\cmd.exe'
+      CommandLine: 'cmd.exe /c echo -enc'

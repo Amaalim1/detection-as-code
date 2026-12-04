@@ -1,0 +1,39 @@
+name: CI
+
+# Runs on every pull request and every push. Nothing is deployed here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint rules
+        run: python -m dac validate
+
+      - name: Unit-test detections
+        run: pytest -q
+
+      - name: Convert Sigma to KQL and Sentinel payloads
+        run: python -m dac convert
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-rules
+          path: build/

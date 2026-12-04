@@ -1,0 +1,27 @@
+title: Whoami Used For Privilege Or Group Discovery
+id: 9b4d6e83-1a5f-4d7b-8c2e-3a0f5b6d4c04
+status: test
+description: Detects whoami with switches that list privileges or group memberships, often run by attackers right after getting a foothold.
+author: Abdiaziz Maalim
+date: 2026-12-04
+references:
+  - https://attack.mitre.org/techniques/T1033/
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\whoami.exe'
+  selection_cli:
+    CommandLine|contains:
+      - ' /priv'
+      - ' /all'
+      - ' /groups'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Administrators troubleshooting permissions
+  - Helpdesk scripts
+level: low

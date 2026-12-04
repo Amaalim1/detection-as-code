@@ -1,0 +1,16 @@
+# How each Sigma "level" becomes a Sentinel scheduled analytics rule.
+# Frequencies/periods use ISO 8601 durations (PT5M = 5 minutes, PT1H = 1 hour, P1D = 1 day).
+marker: "[Managed by detection-as-code]"   # added to every deployed rule description
+enabled: true
+severity:                                   # Sigma level -> Sentinel severity
+  informational: Informational
+  low: Low
+  medium: Medium
+  high: High
+  critical: High
+schedule:
+  critical: { frequency: PT5M, period: PT1H }
+  high:     { frequency: PT5M, period: PT1H }
+  medium:   { frequency: PT1H, period: PT1H }
+  low:      { frequency: P1D,  period: P1D }
+  informational: { frequency: P1D, period: P1D }

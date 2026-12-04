@@ -1,0 +1,14 @@
+true_positives:
+  - description: whoami /priv
+    event:
+      Image: 'C:\Windows\System32\whoami.exe'
+      CommandLine: 'whoami.exe /priv'
+  - description: whoami /all
+    event:
+      Image: 'C:\Windows\System32\whoami.exe'
+      CommandLine: 'whoami /all'
+false_positives:
+  - description: Plain whoami
+    event:
+      Image: 'C:\Windows\System32\whoami.exe'
+      CommandLine: 'whoami'

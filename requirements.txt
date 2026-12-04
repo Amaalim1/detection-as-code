@@ -1,0 +1,6 @@
+pySigma>=1.0
+pySigma-backend-kusto>=1.0
+PyYAML>=6.0
+requests>=2.31
+azure-identity>=1.15
+pytest>=8.0

@@ -1,0 +1,14 @@
+true_positives:
+  - description: Backdoor account creation
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net user backdoor P@ssw0rd! /add'
+  - description: net1 variant
+    event:
+      Image: 'C:\Windows\System32\net1.exe'
+      CommandLine: 'net1 user svc_x Passw0rd1 /add'
+false_positives:
+  - description: Listing users
+    event:
+      Image: 'C:\Windows\System32\net.exe'
+      CommandLine: 'net user'

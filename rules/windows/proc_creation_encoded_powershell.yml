@@ -1,0 +1,29 @@
+title: Suspicious Encoded PowerShell Command Line
+id: 5a8e5c2e-3d0a-4f5e-9d41-2f7a6c1b0a01
+status: test
+description: Detects PowerShell launched with an encoded command, a common way to hide payloads from simple log review.
+author: Abdiaziz Maalim
+date: 2026-12-04
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cli:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+      - ' -ec '
+  condition: selection_img and selection_cli
+falsepositives:
+  - Software deployment tools that wrap scripts in encoded commands
+  - Some admin scripts and management agents
+level: high

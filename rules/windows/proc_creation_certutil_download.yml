@@ -1,0 +1,25 @@
+title: Certutil Used To Download A File
+id: 7c1f3b52-8a64-4e0c-b1d2-9e6a4f3c2b02
+status: test
+description: Detects certutil.exe fetching content from a URL. Attackers abuse this built-in tool to download tools or payloads.
+author: Abdiaziz Maalim
+date: 2026-12-04
+references:
+  - https://attack.mitre.org/techniques/T1105/
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\certutil.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'urlcache'
+      - 'http'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Rare administrative downloads of certificate revocation lists
+level: high
